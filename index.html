@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Segmented Hybrid Sb2S3 + Graphene Photonic Link — Technical Brief & Verification Audit</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Inter & JetBrains Mono Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+          },
+          colors: {
+            slate: {
+              850: '#172033',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    /* Clinical research-paper micro-details */
+    html {
+      scroll-behavior: smooth;
+    }
+    body {
+      background-color: #f8fafc;
+      color: #0f172a;
+    }
+    .hairline {
+      border-color: #e2e8f0;
+    }
+    .nav-link.active {
+      background-color: #f1f5f9;
+      color: #0f172a;
+      font-weight: 600;
+      border-left-color: #0f172a;
+    }
+    /* Custom subtle range slider */
+    input[type="range"] {
+      accent-color: #0f172a;
+    }
+  </style>
+</head>
+<body class="font-sans antialiased text-slate-900 bg-slate-50">
+
+  <!-- Main Shell: Responsive Sidebar + Content -->
+  <div class="min-h-screen flex flex-col lg:flex-row">
+
+    <!-- Sticky Left Sidebar (Desktop) / Compact Top Header (Mobile) -->
+    <aside class="lg:w-72 lg:shrink-0 bg-white border-b lg:border-b-0 lg:border-r border-slate-200 lg:sticky lg:top-0 lg:h-screen lg:overflow-y-auto z-20">
+      <div class="p-5 lg:p-6">
+        <div class="flex items-center justify-between lg:block">
+          <div>
+            <p class="font-mono text-[11px] uppercase tracking-wider text-slate-500">Technical Brief · Rev 1.0</p>
+            <h1 class="mt-1 text-base font-semibold leading-snug text-slate-900">
+              Sb<sub>2</sub>S<sub>3</sub> + Graphene<br class="hidden lg:inline" />
+              Hybrid Photonic Link
+            </h1>
+          </div>
+          <span class="lg:mt-3 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-amber-50 border border-amber-200 text-amber-800 font-mono text-[11px] font-medium">
+            <span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span>
+            Falsifiable Prototype
+          </span>
+        </div>
+
+        <!-- Mobile quick-scroll / Desktop vertical nav -->
+        <nav aria-label="Document sections" class="mt-5 flex lg:flex-col gap-1 overflow-x-auto pb-1 lg:pb-0">
+          <a href="#overview" class="nav-link whitespace-nowrap px-3 py-2 text-sm text-slate-600 hover:text-slate-900 hover:bg-slate-50 rounded-md lg:rounded-none lg:border-l-2 lg:border-transparent transition">
+            1. Epistemic Status
+          </a>
+          <a href="#architecture" class="nav-link whitespace-nowrap px-3 py-2 text-sm text-slate-600 hover:text-slate-900 hover:bg-slate-50 rounded-md lg:rounded-none lg:border-l-2 lg:border-transparent transition">
+            2. Architecture &amp; Walls
+          </a>
+          <a href="#physics" class="nav-link whitespace-nowrap px-3 py-2 text-sm text-slate-600 hover:text-slate-900 hover:bg-slate-50 rounded-md lg:rounded-none lg:border-l-2 lg:border-transparent transition">
+            3. Communicator Physics
+          </a>
+          <a href="#ledger" class="nav-link whitespace-nowrap px-3 py-2 text-sm text-slate-600 hover:text-slate-900 hover:bg-slate-50 rounded-md lg:rounded-none lg:border-l-2 lg:border-transparent transition">
+            4. Epistemic Ledger
+          </a>
+          <a href="#gates" class="nav-link whitespace-nowrap px-3 py-2 text-sm text-slate-600 hover:text-slate-900 hover:bg-slate-50 rounded-md lg:rounded-none lg:border-l-2 lg:border-transparent transition">
+            5. Kill Criteria Checklist
+          </a>
+        </nav>
+
+        <div class="hidden lg:block mt-8 pt-6 border-t border-slate-200 text-xs text-slate-500 space-y-2">
+          <p><span class="font-medium text-slate-700">Author:</span> Nils Haaland</p>
+          <p><span class="font-medium text-slate-700">Affiliation:</span> Solbakken R&amp;D (independent conceptual research)</p>
+          <p><span class="font-medium text-slate-700">License:</span> <span class="font-mono text-slate-700">CC0 1.0</span> Public Domain</p>
+          <p><span class="font-medium text-slate-700">Live Web Search:</span> Not performed in this build</p>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Primary Content Column -->
+    <main class="flex-1 min-w-0 px-5 py-7 sm:px-8 lg:px-12 lg:py-10 max-w-5xl mx-auto space-y-12">
+
+      <!-- SECTION 1: Header & Epistemic Status Banner -->
+      <section id="overview" class="scroll-mt-8 space-y-5">
+        <header class="space-y-2">
+          <p class="font-mono text-xs uppercase tracking-widest text-slate-500">Photonic Integration · Conceptual Engineering Audit</p>
+          <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900">
+            Segmented Hybrid Sb<sub>2</sub>S<sub>3</sub> + Graphene Photonic Link: Physics, Coupling Walls, and Verification Audit
+          </h2>
+          <p class="text-sm text-slate-600">
+            <span class="font-medium text-slate-800">Author:</span> Nils Haaland — Solbakken R&amp;D (independent conceptual research) &nbsp;|&nbsp;
+            <span class="font-mono text-xs bg-slate-100 border border-slate-200 px-1.5 py-0.5 rounded">CC0 1.0 Universal</span>
+          </p>
+        </header>
+
+        <!-- Epistemic Status Banner -->
+        <div class="rounded-lg border border-amber-300 bg-amber-50/70 p-4 sm:p-5">
+          <div class="flex flex-col sm:flex-row sm:items-start gap-3">
+            <div class="shrink-0 mt-0.5 font-mono text-xs font-semibold uppercase tracking-wide px-2 py-0.5 rounded bg-amber-200/80 text-amber-950 w-fit">
+              Epistemic Notice
+            </div>
+            <div class="text-sm leading-relaxed text-amber-950 space-y-2">
+              <p>
+                <strong>Falsifiable architectural prototype, not a fabricated or measured device report.</strong>
+                This brief deliberately separates <em>well-established component physics</em> (individually demonstrated in peer-reviewed literature)
+                from <em>unverified hybrid integration numbers</em> (thermal crosstalk radius under repeated cycling, sulfur diffusion into 2D contacts,
+                net energy-per-bit break-even, and foundry KGD/yield baselines).
+              </p>
+              <p class="text-xs text-amber-900/90 font-mono">
+                Verification Disclaimer: Live web search was not performed when generating this HTML. All bibliographic entries and exact DOIs must pass an independent DOI-gate check before formal archival or publication.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Executive Summary Strip -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div class="bg-white border border-slate-200 rounded-lg p-4">
+            <p class="font-mono text-[11px] uppercase tracking-wider text-slate-500">Core Separation</p>
+            <p class="mt-1 text-sm font-medium text-slate-900">Static Trim vs. Dynamic Signal</p>
+            <p class="mt-1 text-xs text-slate-600">Sb<sub>2</sub>S<sub>3</sub> holds non-volatile phase/routing state (zero static hold power); graphene drives high-baud modulation or detection.</p>
+          </div>
+          <div class="bg-white border border-slate-200 rounded-lg p-4">
+            <p class="font-mono text-[11px] uppercase tracking-wider text-slate-500">Recommended Baseline</p>
+            <p class="mt-1 text-sm font-medium text-slate-900">Longitudinal Segmented Hybrid</p>
+            <p class="mt-1 text-xs text-slate-600">Decouples optical overlap, thermal switching pulses (~850–900 K), and encapsulation sequence via spatial trenching.</p>
+          </div>
+          <div class="bg-white border border-slate-200 rounded-lg p-4">
+            <p class="font-mono text-[11px] uppercase tracking-wider text-slate-500">Primary Kill Risk</p>
+            <p class="mt-1 text-sm font-medium text-slate-900">Thermal &amp; Interface Drift</p>
+            <p class="mt-1 text-xs text-slate-600">Co-stacked or under-isolated switching risks Dirac-point shift, dielectric trap hysteresis, and sulfur migration.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 2: Interactive Architecture Comparison -->
+      <section id="architecture" class="scroll-mt-8 space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-3 border-b border-slate-200 pb-3">
+          <div>
+            <h3 class="text-xl font-semibold text-slate-900">2. Interactive Architecture Comparison</h3>
+            <p class="text-sm text-slate-600">Toggle between the longitudinally segmented baseline and the high-risk vertical co-stack, then stress-test the three coupling walls.</p>
+          </div>
+          <!-- Architecture Toggle -->
+          <div class="inline-flex rounded-lg border border-slate-200 bg-white p-1 shrink-0" role="tablist" aria-label="Architecture selection">
+            <button id="btn-segmented" type="button" role="tab" aria-selected="true"
+              class="px-3 py-1.5 text-xs font-medium rounded-md bg-slate-900 text-white transition">
+              (a) Segmented Hybrid
+            </button>
+            <button id="btn-vertical" type="button" role="tab" aria-selected="false"
+              class="px-3 py-1.5 text-xs font-medium rounded-md text-slate-600 hover:text-slate-900 transition">
+              (b) Vertical Co-Stack
+            </button>
+          </div>
+        </div>
+
+        <!-- Diagram Card -->
+        <div class="bg-white border border-slate-200 rounded-lg overflow-hidden">
+          <div class="flex flex-wrap items-center justify-between gap-2 px-4 py-3 bg-slate-50 border-b border-slate-200">
+            <span id="arch-title" class="text-sm font-semibold text-slate-900">
+              Longitudinal Segmented Hybrid (Recommended Baseline)
+            </span>
+            <span id="arch-badge" class="font-mono text-[11px] font-medium px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200">
+              ISOLATED ROLES · LOWER RISK
+            </span>
+          </div>
+
+          <!-- Responsive Inline SVG Container -->
+          <div class="p-4 sm:p-6 overflow-x-auto">
+            <!-- SVG A: Longitudinal Segmented Hybrid -->
+            <svg id="svg-segmented" viewBox="0 0 820 260" class="w-full h-auto min-w-[600px]" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Longitudinal segmented hybrid waveguide cross-section diagram">
+              <defs>
+                <pattern id="hatch-trench" width="8" height="8" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse">
+                  <line x1="0" y1="0" x2="0" y2="8" stroke="#cbd5e1" stroke-width="1.5" />
+                </pattern>
+              </defs>
+
+              <!-- Substrate & BOX -->
+              <rect x="20" y="185" width="780" height="50" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1" />
+              <text x="35" y="215" font-family="Inter, sans-serif" font-size="12" fill="#334155" font-weight="500">Si Substrate (Heat Sink)</text>
+
+              <rect x="20" y="150" width="780" height="35" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1" />
+              <text x="35" y="172" font-family="JetBrains Mono, monospace" font-size="11" fill="#475569">BOX (SiO₂ Cladding)</text>
+
+              <!-- Continuous Silicon Waveguide Core -->
+              <rect x="20" y="128" width="780" height="22" fill="#334155" />
+              <text x="35" y="143" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#f8fafc">Si Waveguide Core  ⟶  Optical Signal Flow</text>
+
+              <!-- ZONE 1: Sb2S3 Trim / Routing Zone -->
+              <rect x="75" y="65" width="230" height="63" rx="3" fill="#fef3c7" fill-opacity="0.45" stroke="#d97706" stroke-width="1" stroke-dasharray="4 3" />
+              <!-- Microheater -->
+              <rect x="105" y="75" width="170" height="10" rx="2" fill="#b45309" />
+              <text x="190" y="70" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="#92400e">Isolated Microheater (~850–900 K pulse)</text>
+              <!-- Capping Layer -->
+              <rect x="105" y="92" width="170" height="12" fill="#cbd5e1" stroke="#64748b" stroke-width="1" />
+              <text x="190" y="102" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#1e293b">Al₂O₃ / SiNₓ Capping Layer</text>
+              <!-- Sb2S3 Layer -->
+              <rect x="105" y="106" width="170" height="20" fill="#f59e0b" stroke="#b45309" stroke-width="1" />
+              <text x="190" y="120" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="#451a03" font-weight="600">Sb₂S₃ (Non-Volatile Trim)</text>
+              <text x="190" y="50" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" font-weight="600" fill="#0f172a">Zone A: Static Routing / Phase Trim</text>
+
+              <!-- ZONE 2: Thermal Isolation Trench -->
+              <rect x="335" y="90" width="150" height="60" fill="url(#hatch-trench)" stroke="#94a3b8" stroke-width="1" stroke-dasharray="3 3" />
+              <line x1="335" y1="42" x2="485" y2="42" stroke="#475569" stroke-width="1.2" />
+              <line x1="335" y1="36" x2="335" y2="48" stroke="#475569" stroke-width="1.2" />
+              <line x1="485" y1="36" x2="485" y2="48" stroke="#475569" stroke-width="1.2" />
+              <text x="410" y="33" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="600" fill="#0f172a">≥ tens of µm separation</text>
+              <text x="410" y="118" text-anchor="middle" font-family="Inter, sans-serif" font-size="10.5" fill="#334155" font-weight="500">Thermal Trench /</text>
+              <text x="410" y="131" text-anchor="middle" font-family="Inter, sans-serif" font-size="10.5" fill="#334155" font-weight="500">Air or SiO₂ Barrier</text>
+
+              <!-- ZONE 3: Graphene Modulator / Detector Zone -->
+              <rect x="515" y="65" width="235" height="63" rx="3" fill="#e0f2fe" fill-opacity="0.5" stroke="#0284c7" stroke-width="1" stroke-dasharray="4 3" />
+              <!-- Gate Electrode -->
+              <rect x="550" y="76" width="165" height="10" rx="2" fill="#0369a1" />
+              <text x="632" y="71" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="#0c4a6e">Electrostatic Gate (V_g, RF bias)</text>
+              <!-- hBN / gentle ALD encapsulation -->
+              <rect x="545" y="92" width="175" height="14" fill="#bae6fd" stroke="#0284c7" stroke-width="1" />
+              <text x="632" y="103" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#0c4a6e">hBN / Gentle ALD Encapsulant</text>
+              <!-- Graphene Sheet -->
+              <line x1="535" y1="114" x2="730" y2="114" stroke="#0f172a" stroke-width="3.5" />
+              <text x="632" y="125" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" font-weight="600" fill="#0f172a">Graphene (Active Mod / Det)</text>
+              <text x="632" y="50" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" font-weight="600" fill="#0f172a">Zone B: Dynamic Signal Zone</text>
+            </svg>
+
+            <!-- SVG B: Vertical Co-Stack (Hidden initially) -->
+            <svg id="svg-vertical" viewBox="0 0 820 260" class="w-full h-auto min-w-[600px] hidden" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Vertical co-stack high-risk hybrid waveguide diagram">
+              <!-- Substrate & BOX -->
+              <rect x="20" y="190" width="780" height="45" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1" />
+              <text x="35" y="218" font-family="Inter, sans-serif" font-size="12" fill="#334155" font-weight="500">Si Substrate</text>
+              <rect x="20" y="155" width="780" height="35" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1" />
+              <text x="35" y="177" font-family="JetBrains Mono, monospace" font-size="11" fill="#475569">BOX (SiO₂ Cladding)</text>
+
+              <!-- Waveguide -->
+              <rect x="20" y="133" width="780" height="22" fill="#334155" />
+              <text x="35" y="148" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#f8fafc">Si Waveguide Core (Shared Optical Mode — Permanent Loss)</text>
+
+              <!-- High-risk overlap box -->
+              <rect x="210" y="28" width="400" height="106" rx="4" fill="#fee2e2" fill-opacity="0.4" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="5 3" />
+              <text x="410" y="45" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="#991b1b">HIGH-RISK DIRECT VERTICAL OVERLAP</text>
+
+              <!-- Top Gate / Heater conflict -->
+              <rect x="260" y="54" width="300" height="12" rx="2" fill="#991b1b" />
+              <text x="410" y="64" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#fef2f2">Thermal Pulse (850–900 K) + Gate Conflict</text>
+
+              <!-- Graphene directly above Sb2S3 -->
+              <line x1="255" y1="78" x2="565" y2="78" stroke="#0f172a" stroke-width="3.5" />
+              <text x="410" y="74" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="600" fill="#0f172a">Graphene (Dirac Point Shift / Trap Hysteresis)</text>
+
+              <!-- Thin Dielectric / Barrier -->
+              <rect x="260" y="84" width="300" height="16" fill="#fecaca" stroke="#ef4444" stroke-width="1" />
+              <text x="410" y="96" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#7f1d1d">Thin Dielectric — Sulfur Diffusion Risk</text>
+
+              <!-- Sb2S3 Layer -->
+              <rect x="260" y="102" width="300" height="28" fill="#f59e0b" stroke="#b45309" stroke-width="1" />
+              <text x="410" y="120" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600" fill="#451a03">Sb₂S₃ (Melt-Quench Zone)</text>
+
+              <!-- Callout annotations left & right -->
+              <text x="35" y="78" font-family="Inter, sans-serif" font-size="11" font-weight="600" fill="#991b1b">× Optical Mode Conflict</text>
+              <text x="35" y="94" font-family="Inter, sans-serif" font-size="10.5" fill="#475569">Lossy peak overlaps passive</text>
+              <text x="35" y="107" font-family="Inter, sans-serif" font-size="10.5" fill="#475569">Sb₂S₃ trim section.</text>
+
+              <text x="630" y="78" font-family="Inter, sans-serif" font-size="11" font-weight="600" fill="#991b1b">× Process-Order Clash</text>
+              <text x="630" y="94" font-family="Inter, sans-serif" font-size="10.5" fill="#475569">High-T capping vs. gentle</text>
+              <text x="630" y="107" font-family="Inter, sans-serif" font-size="10.5" fill="#475569">2D encapsulation (hBN/ALD).</text>
+            </svg>
+          </div>
+
+          <!-- Interactive Coupling-Wall Controls -->
+          <div class="border-t border-slate-200 bg-slate-50/70 p-4 sm:p-5 space-y-4">
+            <div class="flex items-center justify-between">
+              <p class="font-mono text-xs uppercase tracking-wider font-semibold text-slate-700">Coupling Wall Stress-Test Controls</p>
+              <span class="text-xs text-slate-500">Live heuristic status (not a full TCAD/FDTD simulation)</span>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+              <!-- Control 1: Optical Mode Overlap -->
+              <div class="bg-white border border-slate-200 rounded-md p-3.5 space-y-2">
+                <div class="flex items-center justify-between gap-2">
+                  <label for="chk-overlap" class="text-xs font-semibold text-slate-800">1. Optical Mode Overlap</label>
+                  <span id="status-overlap" class="font-mono text-[10px] font-semibold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200">PASS</span>
+                </div>
+                <label class="flex items-center gap-2 text-xs text-slate-600 cursor-pointer">
+                  <input id="chk-overlap" type="checkbox" class="rounded border-slate-300" checked />
+                  <span>Decouple trim &amp; active mode zones</span>
+                </label>
+                <p id="note-overlap" class="text-[11px] text-slate-500 leading-snug">
+                  Passive Sb<sub>2</sub>S<sub>3</sub> stays clear of graphene's lossy absorption peak.
+                </p>
+              </div>
+
+              <!-- Control 2: Thermal Crosstalk Radius -->
+              <div class="bg-white border border-slate-200 rounded-md p-3.5 space-y-2">
+                <div class="flex items-center justify-between gap-2">
+                  <label for="rng-sep" class="text-xs font-semibold text-slate-800">2. Zone Separation</label>
+                  <span id="status-thermal" class="font-mono text-[10px] font-semibold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200">PASS</span>
+                </div>
+                <div class="space-y-1">
+                  <div class="flex justify-between text-[11px] font-mono text-slate-600">
+                    <span>Distance:</span>
+                    <span id="lbl-sep">30 µm</span>
+                  </div>
+                  <input id="rng-sep" type="range" min="0" max="60" step="5" value="30" class="w-full" />
+                </div>
+                <p id="note-thermal" class="text-[11px] text-slate-500 leading-snug">
+                  Reduced risk of 850–900 K melt-quench pulse perturbing graphene gate oxide.
+                </p>
+              </div>
+
+              <!-- Control 3: Process / Encapsulation Order -->
+              <div class="bg-white border border-slate-200 rounded-md p-3.5 space-y-2">
+                <div class="flex items-center justify-between gap-2">
+                  <label for="chk-process" class="text-xs font-semibold text-slate-800">3. Encapsulation Order</label>
+                  <span id="status-process" class="font-mono text-[10px] font-semibold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200">PASS</span>
+                </div>
+                <label class="flex items-center gap-2 text-xs text-slate-600 cursor-pointer">
+                  <input id="chk-process" type="checkbox" class="rounded border-slate-300" checked />
+                  <span>Cap Sb<sub>2</sub>S<sub>3</sub> before gentle 2D transfer</span>
+                </label>
+                <p id="note-process" class="text-[11px] text-slate-500 leading-snug">
+                  Prevents sulfur volatilization and high-T degradation of graphene contacts.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 3: Physics of the Two Communicators -->
+      <section id="physics" class="scroll-mt-8 space-y-4">
+        <div class="border-b border-slate-200 pb-3">
+          <h3 class="text-xl font-semibold text-slate-900">3. Physics of the Two Communicators</h3>
+          <p class="text-sm text-slate-600">Side-by-side comparison of dominant mechanisms, signal encoding variables, and physical failure limits.</p>
+        </div>
+
+        <div class="bg-white border border-slate-200 rounded-lg overflow-hidden">
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse text-sm">
+              <thead>
+                <tr class="bg-slate-50 border-b border-slate-200">
+                  <th class="py-3 px-4 font-mono text-xs uppercase tracking-wider text-slate-500 w-48">Physical Axis</th>
+                  <th class="py-3 px-4 font-semibold text-slate-900 border-l border-slate-200">Sb<sub>2</sub>S<sub>3</sub> (Phase-Change / Index-Shift)</th>
+                  <th class="py-3 px-4 font-semibold text-slate-900 border-l border-slate-200">Graphene (Dirac-Carrier / Absorptive-Plasmonic)</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-200 text-xs sm:text-sm leading-relaxed">
+                <tr>
+                  <td class="py-3 px-4 font-medium text-slate-700 bg-slate-50/40">Electronic / Optical Class</td>
+                  <td class="py-3 px-4 border-l border-slate-200">Wide-bandgap (~1.7–2.0 eV) chalcogenide PCM; amorphous ↔ crystalline structural transition.</td>
+                  <td class="py-3 px-4 border-l border-slate-200">Gapless 2D Dirac semimetal; optical conductivity set by interband vs. intraband transitions.</td>
+                </tr>
+                <tr>
+                  <td class="py-3 px-4 font-medium text-slate-700 bg-slate-50/40">Primary Signal Variable</td>
+                  <td class="py-3 px-4 border-l border-slate-200">Non-volatile real refractive index shift (<span class="font-mono">Δn</span>) with low telecom-band loss (<span class="font-mono">k</span>); phase/resonance trimming.</td>
+                  <td class="py-3 px-4 border-l border-slate-200">Pauli blocking via electrostatic Fermi-level tuning (<span class="font-mono">E<sub>F</sub></span> vs. <span class="font-mono">ℏω/2</span>); dynamic attenuation or photocurrent.</td>
+                </tr>
+                <tr>
+                  <td class="py-3 px-4 font-medium text-slate-700 bg-slate-50/40">State Retention</td>
+                  <td class="py-3 px-4 border-l border-slate-200"><span class="font-mono text-xs bg-emerald-50 text-emerald-800 border border-emerald-200 px-1.5 py-0.5 rounded">Non-volatile</span> — zero static hold power once programmed.</td>
+                  <td class="py-3 px-4 border-l border-slate-200"><span class="font-mono text-xs bg-slate-100 text-slate-700 border border-slate-200 px-1.5 py-0.5 rounded">Volatile</span> — requires continuous gate/bias voltage to sustain state.</td>
+                </tr>
+                <tr>
+                  <td class="py-3 px-4 font-medium text-slate-700 bg-slate-50/40">Speed / Kinetics</td>
+                  <td class="py-3 px-4 border-l border-slate-200">Thermo-kinetic (melt-quench amorphization &amp; crystallization). Suitable for slow routing/reconfiguration, not continuous baud modulation.</td>
+                  <td class="py-3 px-4 border-l border-slate-200">Carrier-density dynamics supporting tens-of-GHz bandwidth when RC parasitics and contact resistance (<span class="font-mono">R<sub>c</sub></span>) are controlled.</td>
+                </tr>
+                <tr>
+                  <td class="py-3 px-4 font-medium text-slate-700 bg-slate-50/40">Dominant Degradation &amp; Noise</td>
+                  <td class="py-3 px-4 border-l border-slate-200">Endurance limits, stoichiometric drift, sulfur volatilization if uncapped, and crystallite variance.</td>
+                  <td class="py-3 px-4 border-l border-slate-200">Insertion loss, contact resistance, dielectric charge-trap hysteresis, and spatial doping inhomogeneity.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 4: Epistemic Ledger (Verified vs. Runs Short) -->
+      <section id="ledger" class="scroll-mt-8 space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-3 border-b border-slate-200 pb-3">
+          <div>
+            <h3 class="text-xl font-semibold text-slate-900">4. The Epistemic Ledger: Verified vs. Runs Short</h3>
+            <p class="text-sm text-slate-600">Explicit separation of established foundational literature from claims lacking co-integrated data.</p>
+          </div>
+          <!-- Filter Buttons -->
+          <div class="inline-flex rounded-lg border border-slate-200 bg-white p-1 shrink-0" role="group" aria-label="Filter citations">
+            <button data-filter="all" class="filter-btn px-3 py-1.5 text-xs font-medium rounded-md bg-slate-900 text-white transition">All (9)</button>
+            <button data-filter="verified" class="filter-btn px-3 py-1.5 text-xs font-medium rounded-md text-slate-600 hover:text-slate-900 transition">Verified Foundational (4)</button>
+            <button data-filter="short" class="filter-btn px-3 py-1.5 text-xs font-medium rounded-md text-slate-600 hover:text-slate-900 transition">Runs Short (5)</button>
+          </div>
+        </div>
+
+        <div class="space-y-4">
+          <!-- Group A: Verified Foundational -->
+          <div id="group-verified" class="space-y-3">
+            <h4 class="font-mono text-xs uppercase tracking-wider font-semibold text-emerald-800 flex items-center gap-2">
+              <span class="w-2 h-2 rounded-full bg-emerald-600"></span>
+              Group A — Verified Foundational References (Individual Mechanisms)
+            </h4>
+
+            <div class="ledger-card verified bg-white border border-slate-200 rounded-lg p-4 space-y-1.5">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <p class="text-sm font-semibold text-slate-900">Delaney et al. — <em>Advanced Functional Materials</em> (2020)</p>
+                <span class="font-mono text-[10px] px-2 py-0.5 rounded bg-emerald-50 text-emerald-800 border border-emerald-200">Baseline established mechanism</span>
+              </div>
+              <p class="text-xs text-slate-700">"A new family of ultralow loss reversible phase-change materials for photonic integrated circuits: Sb<sub>2</sub>S<sub>3</sub> and Sb<sub>2</sub>Se<sub>3</sub>."</p>
+              <p class="text-xs text-slate-600">Supports low-loss Sb<sub>2</sub>S<sub>3</sub> PCM real refractive-index contrast in the telecom band. <span class="font-mono text-[11px] text-amber-800">Verify exact DOI before formal publication.</span></p>
+            </div>
+
+            <div class="ledger-card verified bg-white border border-slate-200 rounded-lg p-4 space-y-1.5">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <p class="text-sm font-semibold text-slate-900">Liu et al. — <em>Nature</em> (2011)</p>
+                <span class="font-mono text-[10px] px-2 py-0.5 rounded bg-emerald-50 text-emerald-800 border border-emerald-200">Baseline established mechanism</span>
+              </div>
+              <p class="text-xs text-slate-700">"A graphene-based broadband optical modulator."</p>
+              <p class="text-xs text-slate-600">Supports Pauli-blocking / Fermi-level electrostatic optical modulation in graphene integrated on silicon waveguides. <span class="font-mono text-[11px] text-amber-800">Verify exact DOI before formal publication.</span></p>
+            </div>
+
+            <div class="ledger-card verified bg-white border border-slate-200 rounded-lg p-4 space-y-1.5">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <p class="text-sm font-semibold text-slate-900">Phare et al. — <em>Nature Photonics</em> (2015)</p>
+                <span class="font-mono text-[10px] px-2 py-0.5 rounded bg-emerald-50 text-emerald-800 border border-emerald-200">Baseline established mechanism</span>
+              </div>
+              <p class="text-xs text-slate-700">"Graphene electro-optic modulator with 30 GHz bandwidth."</p>
+              <p class="text-xs text-slate-600">Supports high-speed graphene electro-optic modulation when RC parasitics are minimized. <span class="font-mono text-[11px] text-amber-800">Verify exact DOI before formal publication.</span></p>
+            </div>
+
+            <div class="ledger-card verified bg-white border border-slate-200 rounded-lg p-4 space-y-1.5">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <p class="text-sm font-semibold text-slate-900">Dean et al. — <em>Nature Nanotechnology</em> (2010)</p>
+                <span class="font-mono text-[10px] px-2 py-0.5 rounded bg-emerald-50 text-emerald-800 border border-emerald-200">Baseline established mechanism</span>
+              </div>
+              <p class="text-xs text-slate-700">Foundational hBN encapsulation/substrate work for graphene electronics (often paired with subsequent encapsulation literature such as Wang et al.).</p>
+              <p class="text-xs text-slate-600">Supports hBN encapsulation for reduced charge-trap hysteresis and higher carrier mobility. <span class="font-mono text-[11px] text-amber-800">Verify exact DOI before formal publication.</span></p>
+            </div>
+          </div>
+
+          <!-- Group B: Runs Short / Quarantined -->
+          <div id="group-short" class="space-y-3 pt-2">
+            <h4 class="font-mono text-xs uppercase tracking-wider font-semibold text-rose-800 flex items-center gap-2">
+              <span class="w-2 h-2 rounded-full bg-rose-600"></span>
+              Group B — Claims &amp; Citations That Run Short (Quarantined / Missing Data)
+            </h4>
+
+            <div class="ledger-card short bg-rose-50/40 border border-rose-200 rounded-lg p-4 space-y-1">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <p class="text-sm font-semibold text-slate-900">Co-integrated Thermal Crosstalk Radius (~850–900 K melt-quench cycling)</p>
+                <span class="font-mono text-[10px] px-2 py-0.5 rounded bg-rose-100 text-rose-900 border border-rose-200">NO DATASET</span>
+              </div>
+              <p class="text-xs text-slate-700">No direct measured endurance dataset for co-integrated Sb<sub>2</sub>S<sub>3</sub> + graphene is verified in this brief. Effective thermal diffusion length depends strongly on cladding, trenching, and substrate stack.</p>
+            </div>
+
+            <div class="ledger-card short bg-rose-50/40 border border-rose-200 rounded-lg p-4 space-y-1">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <p class="text-sm font-semibold text-slate-900">Sulfur Volatilization &amp; Diffusion Barrier Next to 2D Contacts</p>
+                <span class="font-mono text-[10px] px-2 py-0.5 rounded bg-rose-100 text-rose-900 border border-rose-200">RUNS SHORT</span>
+              </div>
+              <p class="text-xs text-slate-700">Literature characterizes capped Sb<sub>2</sub>S<sub>3</sub> alone; long-term sulfur migration into adjacent graphene metal contacts over 10<sup>4</sup>+ cycles remains unverified.</p>
+            </div>
+
+            <div class="ledger-card short bg-rose-50/40 border border-rose-200 rounded-lg p-4 space-y-1">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <p class="text-sm font-semibold text-slate-900">Net Energy-per-Bit at Fixed BER vs. Standard SiPh</p>
+                <span class="font-mono text-[10px] px-2 py-0.5 rounded bg-rose-100 text-rose-900 border border-rose-200">UNVERIFIED</span>
+              </div>
+              <p class="text-xs text-slate-700">Placeholder comparison only. Break-even against a thermo-optic SiPh phase shifter + Si modulator depends on static hold duty cycle, switching frequency, and graphene contact resistance (<span class="font-mono">R<sub>c</sub></span>).</p>
+            </div>
+
+            <div class="ledger-card short bg-rose-50/40 border border-rose-200 rounded-lg p-4 space-y-1">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <p class="text-sm font-semibold text-slate-900">Metrology Standards Gap (ISO/TS 21356-2 / IEC TS 62607-6-37)</p>
+                <span class="font-mono text-[10px] px-2 py-0.5 rounded bg-rose-100 text-rose-900 border border-rose-200">GAP</span>
+              </div>
+              <p class="text-xs text-slate-700">Current drafts and standards do not yet provide a unified production qualification flow for hybrid PCM–2D photonic links.</p>
+            </div>
+
+            <div class="ledger-card short bg-rose-50/40 border border-rose-200 rounded-lg p-4 space-y-1">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <p class="text-sm font-semibold text-slate-900">Link-Yield &amp; KGD Test-Coverage Baselines</p>
+                <span class="font-mono text-[10px] px-2 py-0.5 rounded bg-rose-100 text-rose-900 border border-rose-200">NO PUBLIC DATA</span>
+              </div>
+              <p class="text-xs text-slate-700">No public foundry known-good-die (KGD) or yield baselines exist for combined Sb<sub>2</sub>S<sub>3</sub> + graphene PIC flows.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 5: Falsifiable Kill Criteria Checklist -->
+      <section id="gates" class="scroll-mt-8 space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-2 border-b border-slate-200 pb-3">
+          <div>
+            <h3 class="text-xl font-semibold text-slate-900">5. Falsifiable Kill Criteria Checklist</h3>
+            <p class="text-sm text-slate-600">Mark off experimental or TCAD gates required before advancing past the conceptual brief.</p>
+          </div>
+          <span id="gate-progress" class="font-mono text-xs font-medium text-slate-600">0 / 4 gates verified</span>
+        </div>
+
+        <div class="bg-white border border-slate-200 rounded-lg divide-y divide-slate-200">
+          <label class="flex items-start gap-3 p-4 cursor-pointer hover:bg-slate-50 transition">
+            <input type="checkbox" class="gate-chk mt-1 rounded border-slate-300" />
+            <div class="space-y-0.5">
+              <p class="text-sm font-medium text-slate-900">Gate 1 — Thermal Isolation at Switching Distance</p>
+              <p class="text-xs text-slate-600">Verify peak transient temperature rise at the graphene gate stack during an Sb<sub>2</sub>S<sub>3</sub> melt-quench pulse (~850–900 K) stays below the dielectric trap-activation threshold across the trench spacing.</p>
+            </div>
+          </label>
+
+          <label class="flex items-start gap-3 p-4 cursor-pointer hover:bg-slate-50 transition">
+            <input type="checkbox" class="gate-chk mt-1 rounded border-slate-300" />
+            <div class="space-y-0.5">
+              <p class="text-sm font-medium text-slate-900">Gate 2 — Dirac-Point Drift After 10<sup>3</sup>–10<sup>4</sup> Pulses</p>
+              <p class="text-xs text-slate-600">Measure graphene <span class="font-mono">ΔV<sub>Dirac</sub></span> and contact resistance shift after repeated adjacent Sb<sub>2</sub>S<sub>3</sub> switching cycles to rule out slow thermal or sulfur-migration degradation.</p>
+            </div>
+          </label>
+
+          <label class="flex items-start gap-3 p-4 cursor-pointer hover:bg-slate-50 transition">
+            <input type="checkbox" class="gate-chk mt-1 rounded border-slate-300" />
+            <div class="space-y-0.5">
+              <p class="text-sm font-medium text-slate-900">Gate 3 — Excess Insertion Loss in Passive Sb<sub>2</sub>S<sub>3</sub> Zone</p>
+              <p class="text-xs text-slate-600">Confirm the Al<sub>2</sub>O<sub>3</sub>/SiN<sub>x</sub>-capped trim section meets passive link-budget loss targets without evanescent tail leakage into graphene or metal contacts.</p>
+            </div>
+          </label>
+
+          <label class="flex items-start gap-3 p-4 cursor-pointer hover:bg-slate-50 transition">
+            <input type="checkbox" class="gate-chk mt-1 rounded border-slate-300" />
+            <div class="space-y-0.5">
+              <p class="text-sm font-medium text-slate-900">Gate 4 — Net Energy Break-Even vs. Heater-Trimmed SiPh</p>
+              <p class="text-xs text-slate-600">Demonstrate total system energy advantage (write energy + static hold + graphene RF drive) over a standard thermo-optic phase shifter + Si modulator baseline at target duty cycle.</p>
+            </div>
+          </label>
+        </div>
+      </section>
+
+      <!-- Footer -->
+      <footer class="pt-6 border-t border-slate-200 text-xs text-slate-500 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+        <p>Nils Haaland — Solbakken R&amp;D &nbsp;·&nbsp; CC0 1.0 Public Domain</p>
+        <p class="font-mono">Independent Conceptual Brief · DOI-Gate Required Prior to Archival</p>
+      </footer>
+
+    </main>
+  </div>
+
+  <!-- Minimal Interactive Logic -->
+  <script>
+    (function () {
+      // --- 1. Architecture Toggle ---
+      const btnSeg = document.getElementById('btn-segmented');
+      const btnVert = document.getElementById('btn-vertical');
+      const svgSeg = document.getElementById('svg-segmented');
+      const svgVert = document.getElementById('svg-vertical');
+      const archTitle = document.getElementById('arch-title');
+      const archBadge = document.getElementById('arch-badge');
+
+      const chkOverlap = document.getElementById('chk-overlap');
+      const chkProcess = document.getElementById('chk-process');
+      const rngSep = document.getElementById('rng-sep');
+
+      function setArchitecture(mode) {
+        if (mode === 'segmented') {
+          btnSeg.className = 'px-3 py-1.5 text-xs font-medium rounded-md bg-slate-900 text-white transition';
+          btnVert.className = 'px-3 py-1.5 text-xs font-medium rounded-md text-slate-600 hover:text-slate-900 transition';
+          btnSeg.setAttribute('aria-selected', 'true');
+          btnVert.setAttribute('aria-selected', 'false');
+          svgSeg.classList.remove('hidden');
+          svgVert.classList.add('hidden');
+          archTitle.textContent = 'Longitudinal Segmented Hybrid (Recommended Baseline)';
+          archBadge.textContent = 'ISOLATED ROLES · LOWER RISK';
+          archBadge.className = 'font-mono text-[11px] font-medium px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200';
+          // Set sensible baseline defaults
+          chkOverlap.checked = true;
+          chkProcess.checked = true;
+          rngSep.value = 30;
+        } else {
+          btnVert.className = 'px-3 py-1.5 text-xs font-medium rounded-md bg-rose-700 text-white transition';
+          btnSeg.className = 'px-3 py-1.5 text-xs font-medium rounded-md text-slate-600 hover:text-slate-900 transition';
+          btnVert.setAttribute('aria-selected', 'true');
+          btnSeg.setAttribute('aria-selected', 'false');
+          svgVert.classList.remove('hidden');
+          svgSeg.classList.add('hidden');
+          archTitle.textContent = 'Vertical Co-Stack (Flagged High-Risk)';
+          archBadge.textContent = 'COUPLED WALLS · HIGH RISK';
+          archBadge.className = 'font-mono text-[11px] font-medium px-2.5 py-0.5 rounded-full bg-rose-50 text-rose-800 border border-rose-200';
+          // Reflect vertical co-stack coupling penalties
+          chkOverlap.checked = false;
+          chkProcess.checked = false;
+          rngSep.value = 0;
+        }
+        updateCouplingStatuses();
+      }
+
+      btnSeg.addEventListener('click', () => setArchitecture('segmented'));
+      btnVert.addEventListener('click', () => setArchitecture('vertical'));
+
+      // --- 2. Coupling Wall Status Indicators ---
+      function setBadge(el, level, text) {
+        if (level === 'pass') {
+          el.className = 'font-mono text-[10px] font-semibold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200';
+        } else if (level === 'caution') {
+          el.className = 'font-mono text-[10px] font-semibold px-2 py-0.5 rounded-full bg-amber-50 text-amber-800 border border-amber-200';
+        } else {
+          el.className = 'font-mono text-[10px] font-semibold px-2 py-0.5 rounded-full bg-rose-50 text-rose-800 border border-rose-200';
+        }
+        el.textContent = text;
+      }
+
+      function updateCouplingStatuses() {
+        // Overlap
+        const sOverlap = document.getElementById('status-overlap');
+        const nOverlap = document.getElementById('note-overlap');
+        if (chkOverlap.checked) {
+          setBadge(sOverlap, 'pass', 'PASS');
+          nOverlap.innerHTML = 'Passive Sb<sub>2</sub>S<sub>3</sub> stays clear of graphene\'s lossy absorption peak.';
+        } else {
+          setBadge(sOverlap, 'kill', 'KILL RISK');
+          nOverlap.innerHTML = 'Direct optical overlap turns the passive trim section into a permanent loss element.';
+        }
+
+        // Thermal
+        const dist = parseInt(rngSep.value, 10);
+        document.getElementById('lbl-sep').textContent = dist + ' µm';
+        const sThermal = document.getElementById('status-thermal');
+        const nThermal = document.getElementById('note-thermal');
+        if (dist >= 25) {
+          setBadge(sThermal, 'pass', 'PASS');
+          nThermal.textContent = 'Reduced risk of 850–900 K melt-quench pulse perturbing graphene gate oxide.';
+        } else if (dist >= 10) {
+          setBadge(sThermal, 'caution', 'CAUTION');
+          nThermal.textContent = 'Marginal spacing — verify lateral thermal diffusion with stack-specific TCAD.';
+        } else {
+          setBadge(sThermal, 'kill', 'KILL RISK');
+          nThermal.textContent = 'High likelihood of Dirac-point shift and trap-charge hysteresis during switching.';
+        }
+
+        // Process
+        const sProcess = document.getElementById('status-process');
+        const nProcess = document.getElementById('note-process');
+        if (chkProcess.checked) {
+          setBadge(sProcess, 'pass', 'PASS');
+          nProcess.innerHTML = 'Prevents sulfur volatilization and high-T degradation of graphene contacts.';
+        } else {
+          setBadge(sProcess, 'kill', 'KILL RISK');
+          nProcess.textContent = 'High-T PCM capping conflicts with gentle hBN/ALD encapsulation and contact stability.';
+        }
+      }
+
+      chkOverlap.addEventListener('change', updateCouplingStatuses);
+      chkProcess.addEventListener('change', updateCouplingStatuses);
+      rngSep.addEventListener('input', updateCouplingStatuses);
+
+      // --- 3. Epistemic Ledger Filter ---
+      const filterBtns = document.querySelectorAll('.filter-btn');
+      const groupVerified = document.getElementById('group-verified');
+      const groupShort = document.getElementById('group-short');
+
+      filterBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          filterBtns.forEach(b => {
+            b.className = 'filter-btn px-3 py-1.5 text-xs font-medium rounded-md text-slate-600 hover:text-slate-900 transition';
+          });
+          btn.className = 'filter-btn px-3 py-1.5 text-xs font-medium rounded-md bg-slate-900 text-white transition';
+          const mode = btn.getAttribute('data-filter');
+          groupVerified.classList.toggle('hidden', mode === 'short');
+          groupShort.classList.toggle('hidden', mode === 'verified');
+        });
+      });
+
+      // --- 4. Kill Criteria Gate Progress ---
+      const gateChks = document.querySelectorAll('.gate-chk');
+      const gateProgress = document.getElementById('gate-progress');
+      function updateGateProgress() {
+        const done = Array.from(gateChks).filter(c => c.checked).length;
+        gateProgress.textContent = done + ' / ' + gateChks.length + ' gates verified';
+      }
+      gateChks.forEach(c => c.addEventListener('change', updateGateProgress));
+    })();
+  </script>
+</body>
+</html>
